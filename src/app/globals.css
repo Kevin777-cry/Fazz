@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --background: #FAF9F6;
+    --foreground: #2A382A;
+    
+    --oliva: #3F5B3F;
+    --oliva-dark: #2F452F;
+    --oliva-light: #F0F4F0;
+
+    --dourado: #B08D57;
+    --dourado-dark: #917243;
+    --dourado-light: #F8F4EC;
+
+    --bege: #F4F1EA;
+    --bege-dark: #E6E0D4;
+    --bege-card: #FFFFFF;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@theme {
+  --color-oliva: #3F5B3F;
+  --color-oliva-dark: #2F452F;
+  --color-oliva-light: #F0F4F0;
+  
+  --color-dourado: #B08D57;
+  --color-dourado-dark: #917243;
+  --color-dourado-light: #F8F4EC;
+  
+  --color-bege: #F4F1EA;
+  --color-bege-dark: #E6E0D4;
+  --color-offwhite: #FAF9F6;
+  --color-musgo: #2A382A;
+}
+
+/* Custom scrollbar & subtle glow utility */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F4F1EA;
+}
+::-webkit-scrollbar-thumb {
+  background: #B08D57;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3F5B3F;
+}
