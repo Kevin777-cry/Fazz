@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import {
+  LayoutDashboard,
   Package,
   PlusCircle,
   Tag,
@@ -19,21 +20,28 @@ export default function AdminSidebar() {
   const router = useRouter();
 
   const handleLogout = async () => {
-    const supabase = createClient();
-    await supabase.auth.signOut();
+    try {
+      const supabase = createClient();
+      await supabase.auth.signOut();
+    } catch {
+      // ignore
+    }
+    // Limpar cookie demo se existir
+    document.cookie = 'admin_demo_session=; path=/; expires=Thu, 01 Jan 1970 00:00:01 GMT;';
     router.push('/admin/login');
     router.refresh();
   };
 
   const navItems = [
-    { href: '/admin', label: 'Produtos', icon: Package, exact: true },
+    { href: '/admin', label: 'Dashboard', icon: LayoutDashboard, exact: true },
+    { href: '/admin/produtos', label: 'Produtos', icon: Package, exact: true },
     { href: '/admin/produtos/novo', label: 'Novo Produto', icon: PlusCircle },
     { href: '/admin/marcas', label: 'Marcas', icon: Tag },
     { href: '/admin/categorias', label: 'Categorias', icon: Layers },
   ];
 
   return (
-    <aside className="w-full md:w-64 bg-[#2A382A] text-[#F4F1EA] flex flex-col justify-between shrink-0 p-5 rounded-3xl md:min-h-[calc(100vh-6rem)] shadow-lg">
+    <aside className="w-full md:w-64 bg-[#2A382A] text-[#F4F1EA] flex flex-col justify-between shrink-0 p-5 rounded-3xl md:min-h-[calc(100vh-4rem)] shadow-lg">
       <div className="space-y-6">
         
         {/* Brand Admin Logo */}
